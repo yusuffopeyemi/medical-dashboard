@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medica Patient Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button class="brand" type="button" aria-label="Medica home"><span class="brand-plus">+</span></button>
+      <nav class="nav-list">
+        <button class="nav-item active" type="button" data-view="Dashboard" data-label="Dashboard" aria-label="Dashboard"><img src="dash.png" alt=""></button>
+        <button class="nav-item" type="button" data-view="Patients" data-label="Patients" aria-label="Patients"><img src="poeopl.png" alt=""></button>
+        <button class="nav-item" type="button" data-view="Appointments" data-label="Appointments" aria-label="Appointments"><img src="image.png" alt=""></button>
+        <button class="nav-item" type="button" data-view="Reports" data-label="Reports" aria-label="Reports"><img src="paper.png" alt=""></button>
+        <button class="nav-item" type="button" data-view="Inventory" data-label="Inventory" aria-label="Inventory"><img src="stoe.png" alt=""></button>
+        <button class="nav-item" type="button" data-view="Store" data-label="Store" aria-label="Store"><img src="store.png" alt=""></button>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="back-button" id="backButton" type="button"><span>←</span> <b id="viewTitle">Dashboard</b></button>
+        <label class="search-box" aria-label="Search patient or report">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search patients, reports...">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="profile-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><span class="theme-thumb"></span></button>
+          <button class="notification-button" id="notificationButton" type="button" aria-label="Notifications"><img src="notif.png" alt=""><span class="notification-dot"></span></button>
+          <button class="doctor-profile" id="profileButton" type="button">
+            <img src="bashit.png" alt="Dr. Alex Hess">
+            <span class="doctor-copy"><strong>Dr. Alex Hess</strong><small>Neurologist</small></span>
+            <span class="chevron">⌄</span>
+          </button>
+        </div>
+
+        <div class="popover notification-popover" id="notificationPopover">
+          <div class="popover-head"><strong>Notifications</strong><button type="button" id="markRead">Mark all read</button></div>
+          <button class="notification-row" type="button"><span class="notice-icon blue">✓</span><span><strong>Lab report is ready</strong><small>CT Scan · 8 min ago</small></span></button>
+          <button class="notification-row" type="button"><span class="notice-icon coral">!</span><span><strong>Patient needs follow-up</strong><small>Yusuff Bashit · 34 min ago</small></span></button>
+        </div>
+
+        <div class="popover profile-popover" id="profilePopover">
+          <button type="button">View profile</button>
+          <button type="button">Account settings</button>
+          <button type="button" class="logout">Sign out</button>
+        </div>
+      </header>
+
+      <section class="dashboard" id="dashboardView">
+        <aside class="patient-column">
+          <div class="section-heading">
+            <div><p class="eyebrow">Patient overview</p><h1 id="pageHeading">Current Appointment</h1></div>
+            <button class="more-button" id="patientMenu" type="button" aria-label="More options">•••</button>
+          </div>
+
+          <article class="patient-card">
+            <span class="status-badge"><span></span> Active</span>
+            <div class="patient-avatar"><img src="bashit.png" alt="Yusuff Bashit"></div>
+            <h2 id="patientName">Yusuff Bashit</h2>
+            <p class="patient-meta">Male · 56 years</p>
+            <button class="primary-button" id="updateButton" type="button">Update patient</button>
+          </article>
+
+          <article class="info-card">
+            <div class="card-title"><h2>Information</h2><button id="editPatient" type="button">Edit</button></div>
+            <dl class="info-list">
+              <div><dt>Gender</dt><dd id="patientGender">Male</dd></div>
+              <div><dt>Blood type</dt><dd><span class="blood-badge">O+</span></dd></div>
+              <div><dt>Allergies</dt><dd>Milk, Penicillin</dd></div>
+              <div><dt>Diseases</dt><dd>Diabetes, Anemia</dd></div>
+              <div><dt>Height</dt><dd>1.78 m</dd></div>
+              <div><dt>Weight</dt><dd>89 kg</dd></div>
+              <div><dt>Patient ID</dt><dd>45Y7687</dd></div>
+              <div><dt>Last visit</dt><dd>24 Oct 2025</dd></div>
+            </dl>
+          </article>
+        </aside>
+
+        <section class="content-column">
+          <div class="vitals-grid">
+            <article class="vital-card heart"><button class="vital-menu" type="button">•••</button><div class="vital-icon"><img src="lovwe.png" alt=""></div><div><p>Heart Rate</p><h2>80 <span>bpm</span></h2><small><i></i> 4% this week</small></div></article>
+            <article class="vital-card temperature"><button class="vital-menu" type="button">•••</button><div class="vital-icon"><img src="tem.png" alt=""></div><div><p>Temperature</p><h2>36.5<span>°C</span></h2><small><i></i> Stable</small></div></article>
+            <article class="vital-card glucose"><button class="vital-menu" type="button">•••</button><div class="vital-icon"><img src="dia.png" alt=""></div><div><p>Glucose</p><h2>100 <span>mg/dl</span></h2><small><i></i> 2% this week</small></div></article>
+          </div>
+
+          <article class="reports-card">
+            <div class="card-title"><div><p class="eyebrow">Medical files</p><h2>Test Reports</h2></div><button type="button" class="text-button" id="viewReports">View all <span>→</span></button></div>
+            <div class="reports-list">
+              <button class="report-row" type="button" data-report="CT Scan — Full Body"><span class="file-icon blue"><img src="cread.png" alt=""></span><span class="report-copy"><strong>CT Scan — Full Body</strong><small>12 February 2025</small></span><span class="download">↓</span></button>
+              <button class="report-row" type="button" data-report="Creatine Kinase T"><span class="file-icon violet"><img src="ccc.png" alt=""></span><span class="report-copy"><strong>Creatine Kinase T</strong><small>12 February 2025</small></span><span class="download">↓</span></button>
+              <button class="report-row" type="button" data-report="Eye Fluorescein Test"><span class="file-icon orange"><img src="cread.png" alt=""></span><span class="report-copy"><strong>Eye Fluorescein Test</strong><small>12 February 2025</small></span><span class="download">↓</span></button>
+            </div>
+          </article>
+
+          <article class="prescriptions-card">
+            <div class="card-title"><div><p class="eyebrow">Active treatment</p><h2>Prescriptions</h2></div><button type="button" class="add-button" id="addPrescription">＋ Add prescription</button></div>
+            <div class="prescription-table" id="prescriptionTable">
+              <div class="table-head"><span>Prescription</span><span>Date</span><span>Duration</span></div>
+              <div class="table-row"><span class="medicine"><i class="medicine-dot purple"></i><strong>Heart Disease</strong></span><span>24 Oct 2025</span><span class="duration">5 months</span></div>
+              <div class="table-row"><span class="medicine"><i class="medicine-dot coral"></i><strong>Skin Care</strong></span><span>24 Oct 2025</span><span class="duration">1 month</span></div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" id="patientModal" role="dialog" aria-modal="true">
+      <div class="modal-head"><div><p class="eyebrow">Patient details</p><h2>Edit patient</h2></div><button class="modal-close" type="button" aria-label="Close">×</button></div>
+      <form id="patientForm">
+        <label>Full name<input name="name" value="Yusuff Bashit" required></label>
+        <div class="form-grid"><label>Age<input name="age" type="number" value="56"></label><label>Gender<select name="gender"><option>Male</option><option>Female</option></select></label></div>
+        <label>Phone number<input name="phone" value="+1 555 014 728"></label>
+        <div class="modal-actions"><button class="secondary-button modal-close" type="button">Cancel</button><button class="primary-button" type="submit">Save changes</button></div>
+      </form>
+    </section>
+
+    <section class="modal" id="prescriptionModal" role="dialog" aria-modal="true">
+      <div class="modal-head"><div><p class="eyebrow">Active treatment</p><h2>Add prescription</h2></div><button class="modal-close" type="button" aria-label="Close">×</button></div>
+      <form id="prescriptionForm">
+        <label>Medication name<input name="medication" placeholder="e.g. Metformin" required></label>
+        <div class="form-grid"><label>Dosage<input name="dosage" placeholder="500 mg"></label><label>Duration<input name="duration" placeholder="3 months"></label></div>
+        <label>Instructions<textarea name="instructions" rows="3" placeholder="Add instructions for the patient"></textarea></label>
+        <div class="modal-actions"><button class="secondary-button modal-close" type="button">Cancel</button><button class="primary-button" type="submit">Add prescription</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
